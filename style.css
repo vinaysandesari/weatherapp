@@ -1,0 +1,289 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+
+    background: linear-gradient(
+        -45deg,
+        #0f2027,
+        #203a43,
+        #2c5364,
+        #141e30
+    );
+
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+/* Background Animation */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Main Weather Card */
+#main {
+    width: 100%;
+    max-width: 430px;
+    min-height: 170px;
+
+    margin: 0 auto 25px;
+    padding: 35px 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 0 15px rgba(255, 255, 255, 0.08);
+
+    animation: cardAppear 1s ease;
+    transition: 0.4s ease;
+}
+
+/* Card Hover */
+#main:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+/* Temperature Heading */
+#main h3 {
+    color: white;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+
+    animation: temperatureGlow 2s infinite alternate;
+}
+
+/* Temperature Animation */
+@keyframes temperatureGlow {
+    from {
+        text-shadow: 0 0 5px #ffffff;
+    }
+
+    to {
+        text-shadow: 0 0 20px #00e5ff;
+    }
+}
+
+/* Card Entrance */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Input Field */
+#input {
+    width: 100%;
+    max-width: 330px;
+
+    padding: 15px 20px;
+    margin: 10px 0;
+
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+
+    font-size: 16px;
+    text-align: center;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.4s ease;
+}
+
+/* Input Placeholder */
+#input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Input Focus */
+#input:focus {
+    border-color: #00e5ff;
+
+    box-shadow:
+        0 0 10px #00e5ff,
+        0 0 25px rgba(0, 229, 255, 0.4);
+
+    transform: scale(1.03);
+}
+
+/* Button */
+button {
+    padding: 14px 35px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #00c6ff,
+        #0072ff
+    );
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(0, 114, 255, 0.4);
+
+    transition: all 0.4s ease;
+}
+
+/* Button Hover */
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+
+    background: linear-gradient(
+        135deg,
+        #0072ff,
+        #00c6ff
+    );
+
+    box-shadow:
+        0 10px 30px rgba(0, 198, 255, 0.6);
+}
+
+/* Button Click */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Responsive Design */
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    #main {
+        max-width: 400px;
+        padding: 30px 20px;
+    }
+
+    #main h3 {
+        font-size: 22px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    #main {
+        max-width: 100%;
+        min-height: 150px;
+        padding: 25px 15px;
+        border-radius: 20px;
+    }
+
+    #main h3 {
+        font-size: 19px;
+    }
+
+    #input {
+        max-width: 100%;
+        font-size: 14px;
+        padding: 13px;
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 14px;
+    }
+}
+
+/* Small Screens */
+@media (max-width: 320px) {
+
+    #main h3 {
+        font-size: 16px;
+    }
+
+    button {
+        padding: 11px 22px;
+    }
+}
+
+/* Animated Sun Logo */
+#main::before {
+    content: "☀️";
+    display: block;
+    font-size: 75px;
+    margin-bottom: 15px;
+
+    animation: sunRotate 8s linear infinite,
+               sunGlow 2s ease-in-out infinite alternate;
+
+    filter: drop-shadow(0 0 15px #ffd700);
+}
+
+@keyframes sunRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sunGlow {
+    from {
+        filter: drop-shadow(0 0 8px #ffd700);
+    }
+    to {
+        filter: drop-shadow(0 0 25px #ffae00);
+    }
+}
